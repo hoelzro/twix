@@ -1,4 +1,5 @@
 import { annotationStore } from './store.js';
+import { enqueueHighlight } from './sync.js';
 import { prompt } from './prompt.js';
 
 const FOLLOW_UP_ID = 'follow-up';
@@ -52,6 +53,17 @@ if (browser.menus) addAsyncListener(browser.menus.onClicked, async function(info
           annotation: null,
           text: info.selectionText,
           metadata: selectionMetadata,
+          pageTitle: tab.title,
+        });
+
+        await enqueueHighlight({
+          id: newAnnotationId,
+          url: tab.url,
+          pageTitle: tab.title,
+          text: info.selectionText,
+          annotation: null,
+          metadata: selectionMetadata,
+          modified: Date.now(),
         });
       }
 
@@ -69,6 +81,17 @@ if (browser.menus) addAsyncListener(browser.menus.onClicked, async function(info
           annotation,
           text: info.selectionText,
           metadata: selectionMetadata,
+          pageTitle: tab.title,
+        });
+
+        await enqueueHighlight({
+          id: newAnnotationId,
+          url: tab.url,
+          pageTitle: tab.title,
+          text: info.selectionText,
+          annotation,
+          metadata: selectionMetadata,
+          modified: Date.now(),
         });
       }
       break;

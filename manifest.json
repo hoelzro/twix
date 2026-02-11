@@ -11,6 +11,7 @@
     "name": "Twix",
     "version": "0.3",
     "permissions": [
+      "alarms",
       "bookmarks",
       "downloads",
       "menus",

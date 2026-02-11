@@ -1,3 +1,27 @@
+// Server URL config
+let serverUrlInput = document.getElementById('server_url');
+let saveUrlButton = document.getElementById('save_url_button');
+let urlStatus = document.getElementById('url_status');
+
+browser.storage.local.get('twix_server_url').then(function(result) {
+  if (result.twix_server_url) {
+    serverUrlInput.value = result.twix_server_url;
+  }
+});
+
+saveUrlButton.addEventListener('click', function() {
+  let url = serverUrlInput.value.trim();
+  // Strip trailing slash
+  if (url.endsWith('/')) {
+    url = url.slice(0, -1);
+  }
+  browser.storage.local.set({ twix_server_url: url }).then(function() {
+    urlStatus.textContent = 'Saved!';
+    setTimeout(function() { urlStatus.textContent = ''; }, 2000);
+  });
+});
+
+// Export/Import
 import(browser.runtime.getURL('store.js')).then(function({annotationStore}) {
   let exportButton = document.getElementById('export_button');
   let exportJsonButton = document.getElementById('export_json_button');
@@ -181,4 +205,3 @@ ${followUps}
     reader.readAsText(file);
   });
 });
-
