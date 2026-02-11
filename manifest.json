@@ -2,6 +2,9 @@
     "browser_specific_settings": {
       "gecko": {
         "id": "{6ac364d1-94e9-4ac4-aa93-cce9d5bcf886}"
+      },
+      "gecko_android": {
+        "strict_min_version": "120.0"
       }
     },
     "manifest_version": 2,
