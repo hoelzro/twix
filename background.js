@@ -1,4 +1,4 @@
-import { annotationStore } from './bookmarks-store.js';
+import { annotationStore } from './store.js';
 import { prompt } from './prompt.js';
 
 const FOLLOW_UP_ID = 'follow-up';

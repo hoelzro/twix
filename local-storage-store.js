@@ -1,26 +1,30 @@
+function isHighlightEntry([key]) {
+  return !key.startsWith('twix_');
+}
+
 export let annotationStore = {
   async getAllAnnotations() {
     let results = await browser.storage.local.get();
 
-    return Object.entries(results).filter(([_, {followUpURL}]) => !followUpURL).map(([id, annotation]) => ({id, ...annotation}));
+    return Object.entries(results).filter(isHighlightEntry).filter(([_, {followUpURL}]) => !followUpURL).map(([id, annotation]) => ({id, ...annotation}));
   },
 
   async getAllFollowUps() {
     let results = await browser.storage.local.get();
 
-    return Object.entries(results).filter(([_, {followUpURL}]) => followUpURL).map(([id, followUp]) => ({id, ...followUp}));
+    return Object.entries(results).filter(isHighlightEntry).filter(([_, {followUpURL}]) => followUpURL).map(([id, followUp]) => ({id, ...followUp}));
   },
 
   async getAnnotations(targetURL) {
     let results = await browser.storage.local.get();
 
-    return Object.entries(results).filter(([id, {followUpURL, url}]) => !followUpURL && url == targetURL).map(([id, rest]) => ({id, ...rest}));
+    return Object.entries(results).filter(isHighlightEntry).filter(([id, {followUpURL, url}]) => !followUpURL && url == targetURL).map(([id, rest]) => ({id, ...rest}));
   },
 
   async getFollowUps(targetURL) {
     let results = await browser.storage.local.get();
 
-    return Object.entries(results).filter(([_, {followUpURL, url}]) => followUpURL && url == targetURL).map(([id, rest]) => ({id, ...rest}));
+    return Object.entries(results).filter(isHighlightEntry).filter(([_, {followUpURL, url}]) => followUpURL && url == targetURL).map(([id, rest]) => ({id, ...rest}));
   },
 
   async addAnnotation(url, attrs, id = null) {
