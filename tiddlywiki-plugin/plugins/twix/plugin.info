@@ -1,0 +1,9 @@
+{
+  "title": "$:/plugins/twix/sync",
+  "description": "Twix browser extension sync server",
+  "author": "Twix",
+  "version": "0.1.0",
+  "core-version": ">=5.3.0",
+  "source": "",
+  "plugin-type": "plugin"
+}
