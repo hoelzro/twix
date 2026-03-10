@@ -44,7 +44,7 @@ browser.runtime.onMessage.addListener(function(msg) {
         });
       }
 
-      if(annotation.expectedElementId) {
+      if(annotation.expectedElementId && browser.menus) {
         let targetElement = browser.menus.getTargetElement(annotation.expectedElementId);
         if(targetElement) {
           let verificationPassed = ranges.some(range => range.intersectsNode(targetElement));

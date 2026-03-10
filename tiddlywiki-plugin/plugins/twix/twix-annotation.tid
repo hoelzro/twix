@@ -1,0 +1,9 @@
+title: $:/plugins/twix/macros/twix-annotation
+tags: $:/tags/Macro
+
+\define twix-annotation(id, text, annotation)
+<<<
+$text$
+<<<
+$annotation$
+\end
